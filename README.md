@@ -9,7 +9,7 @@ The starter view is **Kindle Dashboard → Home Stats** (`/kindle-dashboard/home
 On an always-on host that can reach Home Assistant and has Docker Compose:
 
 1. Copy `.env.example` to `.env` and fill in:
-   - `HA_BASE_URL`: the Home Assistant origin reachable from the container, including its scheme and port if applicable.
+   - `HA_BASE_URL`: the final Home Assistant origin reachable from the container, including its scheme and port if applicable. Use a URL that doesn't redirect to another origin.
    - `HA_ACCESS_TOKEN`: a Home Assistant long-lived access token from a dedicated non-admin account. Make sure that account can open the Kindle dashboard. Keep the token in the local `.env`.
    - `KINDLE_WIDTH` and `KINDLE_HEIGHT`: the Kindle screen's native width and height in pixels.
 2. Start the renderer and request a test image on the host:
