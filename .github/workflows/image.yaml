@@ -1,0 +1,32 @@
+name: Renderer image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/image.yaml
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      packages: write
+    env:
+      GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      UPSTREAM_REVISION: e31f86a3aa078bbd9601fddf79aa90627b9a74a7 # v1.2.1
+    steps:
+      - name: Build and publish to GHCR
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          metadata="$RUNNER_TEMP/build-metadata.json"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx build \
+            --platform linux/amd64 \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --tag "$image:sha-$GITHUB_SHA" \
+            --metadata-file "$metadata" \
+            --push \
+            "https://github.com/sibbl/hass-lovelace-kindle-screensaver.git#$UPSTREAM_REVISION"
+          digest=$(jq -er '."containerimage.digest"' "$metadata")
+          printf 'Deployment image: `%s@%s`\n' "$image" "$digest" >> "$GITHUB_STEP_SUMMARY"

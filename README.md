@@ -4,7 +4,13 @@ Render a Home Assistant dashboard to a grayscale PNG using [Lovelace Kindle Scre
 
 The starter view is **Kindle Dashboard → Home Stats** (`/kindle-dashboard/home`). It shows local weather, the current electricity unit rate, previous-day electricity consumption, and energy used today by the server rack and Kubernetes cluster. Edit the view in Home Assistant to change the cards.
 
-## Run the renderer
+## Build and deploy
+
+The [Renderer image workflow](.github/workflows/image.yaml) builds the pinned upstream source on a GitHub-hosted runner and pushes a commit-tagged container to GHCR. The run summary provides the immutable image reference. The [k8s repository](https://github.com/GregSharpe1/k8s) owns the deployment; update its image digest to roll out a new build through Argo CD.
+
+The 11th-generation Kindle Paperwhite uses a **1236 × 1648** portrait PNG.
+
+## Run the renderer locally
 
 On an always-on host that can reach Home Assistant and has Docker Compose:
 
