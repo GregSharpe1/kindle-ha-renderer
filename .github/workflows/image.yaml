@@ -29,4 +29,4 @@ jobs:
             --push \
             "https://github.com/sibbl/hass-lovelace-kindle-screensaver.git#$UPSTREAM_REVISION"
           digest=$(jq -er '."containerimage.digest"' "$metadata")
-          printf 'Deployment image: `%s@%s`\n' "$image" "$digest" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Deployment image: `%s@%s`\n' "$image" "$digest" | tee -a "$GITHUB_STEP_SUMMARY"

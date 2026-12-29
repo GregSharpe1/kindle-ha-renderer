@@ -10,6 +10,16 @@ The [Renderer image workflow](.github/workflows/image.yaml) builds the pinned up
 
 The 11th-generation Kindle Paperwhite uses a **1236 × 1648** portrait PNG.
 
+The cluster deployment reads its credentials from a `kindle-ha-renderer` item in the 1Password `kubernetes` vault. Add these named fields:
+
+| Field | Value |
+| --- | --- |
+| `HA_ACCESS_TOKEN` | Home Assistant long-lived access token from a dedicated non-admin user that can open the Kindle dashboard |
+| `GHCR_USERNAME` | GitHub account with read access to the private renderer package |
+| `GHCR_TOKEN` | Classic GitHub PAT with `read:packages` for that account |
+
+After Argo CD syncs and the first render succeeds, use `http://kindle.apps.sharpe.wales/` as the Kindle's image URL.
+
 ## Run the renderer locally
 
 On an always-on host that can reach Home Assistant and has Docker Compose:
