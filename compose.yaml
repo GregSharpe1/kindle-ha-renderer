@@ -1,0 +1,17 @@
+services:
+  renderer:
+    image: docker.io/sibbl/hass-lovelace-kindle-screensaver:1.2.0
+    restart: unless-stopped
+    ports:
+      - "${RENDERER_BIND_IP:-127.0.0.1}:${RENDERER_PORT:-5000}:5000"
+    environment:
+      HA_BASE_URL: "${HA_BASE_URL:?Set HA_BASE_URL in .env}"
+      HA_ACCESS_TOKEN: "${HA_ACCESS_TOKEN:?Set HA_ACCESS_TOKEN in .env}"
+      HA_SCREENSHOT_URL: "${HA_SCREENSHOT_URL:-/kindle-dashboard/home}"
+      RENDERING_SCREEN_WIDTH: "${KINDLE_WIDTH:?Set KINDLE_WIDTH in .env}"
+      RENDERING_SCREEN_HEIGHT: "${KINDLE_HEIGHT:?Set KINDLE_HEIGHT in .env}"
+      PREFERS_COLOR_SCHEME: light
+      IMAGE_FORMAT: png
+      GRAYSCALE_DEPTH: "8"
+      RENDERING_DELAY: "1500"
+      CRON_JOB: "${RENDER_SCHEDULE:-*/5 * * * *}"
